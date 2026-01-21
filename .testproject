@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<testProject guid="79c3cd80-3873-4de8-a54f-c243fb5fc756" selectedBrowserProviderDeviceName="Full Screen" selectedBrowserProviderName="Desktop">
+  <title>/Factset_L2C/.testproject</title>
+  <configPath>config</configPath>
+  <testsPath>tests</testsPath>
+  <testPlansPath>plans</testPlansPath>
+  <templatesPath>templates</templatesPath>
+  <sourcePath>src</sourcePath>
+  <secureStoragePath>.secrets</secureStoragePath>
+  <browserDebugPort>0</browserDebugPort>
+  <environments>
+    <environment guid="61d3e01e-f0f1-4980-af1a-484c2eae32d1" name="DEV">
+      <summary/>
+    </environment>
+    <environment guid="d954a5c5-8f93-4b4b-8dd9-08431dbd970a" name="STAGING">
+      <summary/>
+    </environment>
+  </environments>
+  <variables>
+    <testVariable name="provar_autoretry_timeout">
+      <valueType class="textType">
+        <constraints>
+          <valueConstraint name="minLength">0</valueConstraint>
+          <valueConstraint name="maxLength">9999</valueConstraint>
+        </constraints>
+      </valueType>
+      <summary/>
+      <values>
+        <testVariableValue>
+          <value class="value" valueClass="string">60</value>
+        </testVariableValue>
+      </values>
+    </testVariable>
+    <testVariable name="provar_autoretry_override">
+      <valueType class="textType">
+        <constraints>
+          <valueConstraint name="minLength">0</valueConstraint>
+          <valueConstraint name="maxLength">9999</valueConstraint>
+        </constraints>
+      </valueType>
+      <summary/>
+      <values>
+        <testVariableValue>
+          <value class="value" valueClass="string">ENABLE_ALL</value>
+        </testVariableValue>
+      </values>
+    </testVariable>
+  </variables>
+  <connectionClasses>
+    <connectionClass name="sf">
+      <connections>
+        <connection id="3115b22f-4b39-4abb-b997-b95ea8997c27" name="L2CDev_SalesGen">
+          <summary/>
+          <connectionUrls>
+            <connectionUrl secureStorageNodeId="3d0cc17e-2ce7-4967-83b5-0bb835d4f7ad" url="sf:environment=SANDBOX;apiLoginUrl=https://factset--l2cdev.sandbox.my.salesforce.com;identityServiceUrl=https://test.salesforce.com/id/00D8M0000000N1lUAE/00515000007FxiWAAS;clientId={clientId};clientSecret={clientSecret};lightningMode=true;authenticationType=OAUTH;callbackUrl={callbackUrl};accessToken={accessToken};refreshToken={refreshToken}"/>
+            <connectionUrl envId="61d3e01e-f0f1-4980-af1a-484c2eae32d1" envName="DEV" secureStorageNodeId="7731001f-8487-4118-a516-4da3cc2d3d0e" url="sf:environment=SANDBOX;apiLoginUrl=https://factset--l2cdev.sandbox.my.salesforce.com;identityServiceUrl=https://test.salesforce.com/id/00D8M0000000N1lUAE/00515000007FxiWAAS;clientId={clientId};clientSecret={clientSecret};lightningMode=true;authenticationType=OAUTH;callbackUrl={callbackUrl};accessToken={accessToken};refreshToken={refreshToken}"/>
+          </connectionUrls>
+        </connection>
+        <connection id="1ec23386-46e5-4788-bbd6-1a686e9f821b" name="L2CDev_Admin">
+          <summary/>
+          <connectionUrls>
+            <connectionUrl secureStorageNodeId="8f60f1b3-d719-495d-a8e5-2e681ee64ebc" url="sf:user=venkatasrisivasai.arava@factset.com.l2cdev;password={password};securityToken={securityToken};environment=SANDBOX;lightningMode=true"/>
+            <connectionUrl envId="61d3e01e-f0f1-4980-af1a-484c2eae32d1" envName="DEV" secureStorageNodeId="deb8fa7e-8ae7-4574-a93f-c90658e5ade7" url="sf:user=venkatasrisivasai.arava@factset.com.l2cdev;password={password};securityToken={securityToken};environment=SANDBOX;lightningMode=true"/>
+          </connectionUrls>
+        </connection>
+        <connection id="b5f4ca6a-99bb-432d-83cb-c24fded2cfd6" name="L2CUAT_Admin">
+          <summary/>
+          <connectionUrls>
+            <connectionUrl secureStorageNodeId="208cdaf6-5da5-4f49-8028-58ceb235767a" url="sf:environment=SANDBOX;apiLoginUrl=https://factset--l2cuat.sandbox.my.salesforce.com;identityServiceUrl=https://test.salesforce.com/id/00DWe000001M4vdMAC/005We000005H0IuIAK;clientId={clientId};clientSecret={clientSecret};lightningMode=true;authenticationType=OAUTH;callbackUrl={callbackUrl};accessToken={accessToken};refreshToken={refreshToken}"/>
+            <connectionUrl envId="61d3e01e-f0f1-4980-af1a-484c2eae32d1" envName="DEV" secureStorageNodeId="79a0a430-d5a0-4ce2-a332-592580cacf1c" url="sf:user=venkatasrisivasai.arava@factset.com.l2cuat;password={password};securityToken={securityToken};environment=SANDBOX;lightningMode=true"/>
+          </connectionUrls>
+        </connection>
+        <connection id="66b27fc9-2656-4cdb-a0b7-580227d703ec" name="L2CUAT_SalesGen">
+          <summary/>
+          <connectionUrls>
+            <connectionUrl url="sf:user=jadam@factset.com.l2cuat;environment=PROD_DEV;logonAsConnection=L2CUAT_Admin;logonAsConnectionId=b5f4ca6a-99bb-432d-83cb-c24fded2cfd6;lightningMode=true"/>
+          </connectionUrls>
+        </connection>
+        <connection id="8ee1fdda-7a91-4bf7-82ad-a0dee3c5d2bb" name="L2CUAT_salesOps">
+          <summary/>
+          <connectionUrls>
+            <connectionUrl secureStorageNodeId="571628e6-3e6a-4924-8fd1-a5a8b1eed6fd" url="sf:environment=SANDBOX;apiLoginUrl=https://factset--l2cuat.sandbox.my.salesforce.com;identityServiceUrl=https://test.salesforce.com/id/00DWe000001M4vdMAC/00515000006UngZAAS;clientId={clientId};clientSecret={clientSecret};lightningMode=true;authenticationType=OAUTH;callbackUrl={callbackUrl};accessToken={accessToken};refreshToken={refreshToken}"/>
+            <connectionUrl envId="61d3e01e-f0f1-4980-af1a-484c2eae32d1" envName="DEV" secureStorageNodeId="6a691e8b-e200-426e-a334-342efff18ba1" url="sf:user=anurag.kashyap@factset.com.l2cdev;environment=SANDBOX;apiLoginUrl=https://factset--l2cuat.sandbox.my.salesforce.com;identityServiceUrl=https://test.salesforce.com/id/00DWe000001M4vdMAC/00515000006UngZAAS;clientId={clientId};clientSecret={clientSecret};logonAsConnection=L2CDev_Admin;logonAsConnectionId=1ec23386-46e5-4788-bbd6-1a686e9f821b;lightningMode=true"/>
+            <connectionUrl envId="d954a5c5-8f93-4b4b-8dd9-08431dbd970a" envName="STAGING" secureStorageNodeId="7931a4eb-e00a-4d7f-b8eb-479d06bfae37" url="sf:environment=SANDBOX;apiLoginUrl=https://factset--staging.sandbox.my.salesforce.com;identityServiceUrl=https://test.salesforce.com/id/00DW4000001W3a5MAC/005W400000EiAq1IAF;clientId={clientId};clientSecret={clientSecret};lightningMode=true;authenticationType=OAUTH;callbackUrl={callbackUrl};accessToken={accessToken};refreshToken={refreshToken}"/>
+          </connectionUrls>
+        </connection>
+        <connection id="d3cbccc3-3786-4c5b-bdcb-f00a8741c194" name="L2CUAT_SalesGen_O">
+          <summary/>
+          <connectionUrls>
+            <connectionUrl secureStorageNodeId="7e7b5a97-5c3f-418d-a057-b8636f52aee2" url="sf:environment=SANDBOX;apiLoginUrl=https://factset--l2cuat.sandbox.my.salesforce.com;identityServiceUrl=https://test.salesforce.com/id/00DWe000001M4vdMAC/00515000007FxiWAAS;clientId={clientId};clientSecret={clientSecret};lightningMode=true;authenticationType=OAUTH;callbackUrl={callbackUrl};accessToken={accessToken};refreshToken={refreshToken}"/>
+          </connectionUrls>
+        </connection>
+        <connection id="31303e61-e02e-46f8-ab50-87c131355b05" name="L2CUAT_Legal">
+          <summary/>
+          <connectionUrls>
+            <connectionUrl secureStorageNodeId="97e23f46-5389-4476-b8a3-8aae86827dae" url="sf:environment=SANDBOX;apiLoginUrl=https://factset--l2cuat.sandbox.my.salesforce.com;identityServiceUrl=https://test.salesforce.com/id/00DWe000001M4vdMAC/0056R00000AKK0sQAH;clientId={clientId};clientSecret={clientSecret};lightningMode=true;authenticationType=OAUTH;callbackUrl={callbackUrl};accessToken={accessToken};refreshToken={refreshToken}"/>
+          </connectionUrls>
+        </connection>
+        <connection id="fbf1e072-37ae-4a70-9450-1901a644131c" name="L2CSTAGING_Admin">
+          <summary/>
+          <connectionUrls>
+            <connectionUrl secureStorageNodeId="2eb742b7-9188-4c4f-99cd-8036c589fd68" url="sf:environment=SANDBOX;apiLoginUrl=https://factset--staging.sandbox.my.salesforce.com;identityServiceUrl=https://test.salesforce.com/id/00DW4000001W3a5MAC/005W400000EiAq1IAF;clientId={clientId};clientSecret={clientSecret};lightningMode=true;authenticationType=OAUTH;callbackUrl={callbackUrl};accessToken={accessToken};refreshToken={refreshToken}"/>
+          </connectionUrls>
+        </connection>
+        <connection id="19215e9b-1515-4607-a0b1-437fb8364210" name="L2CSTAGING_SalesGen">
+          <summary/>
+          <connectionUrls>
+            <connectionUrl url="sf:user=stgsgenuser@factset.com.staging;environment=PROD_DEV;logonAsConnection=L2CSTAGING_Admin;logonAsConnectionId=fbf1e072-37ae-4a70-9450-1901a644131c;lightningMode=true"/>
+          </connectionUrls>
+        </connection>
+        <connection id="d843dd90-d6a2-4858-a0db-68e642d7b8cc" name="L2CSTAGING_SalesOps">
+          <summary/>
+          <connectionUrls>
+            <connectionUrl url="sf:user=sopsstguser@factset.com.staging;environment=PROD_DEV;logonAsConnection=L2CSTAGING_Admin;logonAsConnectionId=fbf1e072-37ae-4a70-9450-1901a644131c;lightningMode=true"/>
+          </connectionUrls>
+        </connection>
+        <connection id="0185ebca-974a-4fa1-b39b-ec5fc66b1282" name="L2CSTAGING_Legal">
+          <summary/>
+          <connectionUrls>
+            <connectionUrl url="sf:user=legalstguser@factset.com.staging;environment=PROD_DEV;logonAsConnection=L2CSTAGING_Admin;logonAsConnectionId=fbf1e072-37ae-4a70-9450-1901a644131c;lightningMode=true"/>
+          </connectionUrls>
+        </connection>
+      </connections>
+    </connectionClass>
+  </connectionClasses>
+  <browserConfigurations>
+    <browserConfiguration adjustBrowserWidthForChromeIde="true" browserHeight="0" browserWidth="0" name="Full Screen">
+      <summary>Full screen with Test Builder adjustment</summary>
+    </browserConfiguration>
+    <browserConfiguration browserHeight="768" browserHeightType="Pixels" browserWidth="1024" browserWidthType="Pixels" name="1024x768">
+      <summary>Fixed 1024x768</summary>
+    </browserConfiguration>
+    <browserConfiguration browserHeight="800" browserHeightType="Pixels" browserWidth="1280" browserWidthType="Pixels" name="1280x800">
+      <summary>Fixed 1280x800</summary>
+    </browserConfiguration>
+    <browserConfiguration browserHeight="768" browserHeightType="Pixels" browserWidth="1366" browserWidthType="Pixels" name="1366x768">
+      <summary>Fixed 1366x768</summary>
+    </browserConfiguration>
+    <browserConfiguration browserHeight="1080" browserHeightType="Pixels" browserWidth="1920" browserWidthType="Pixels" name="1920x1080">
+      <summary>Fixed 1920x1080</summary>
+    </browserConfiguration>
+  </browserConfigurations>
+  <browserApplications>
+    <browserApplication connectionTypes="sf" name="Salesforce1">
+      <properties>
+        <browserPlatformProperty name="browserName" platform="IOS" type="DesiredCapability" value="Safari"/>
+        <browserPlatformProperty name="browserName" platform="ANDROID" type="DesiredCapability" value="Chrome"/>
+      </properties>
+    </browserApplication>
+    <browserApplication connectionTypes="sf" name="ServiceMax FSA">
+      <properties>
+        <browserPlatformProperty name="bundleId" platform="IOS" type="DesiredCapability" value="com.servicemaxinc.svmxfieldserviceapp"/>
+        <browserPlatformProperty name="app" platform="DESKTOP" type="DesiredCapability" value="C:\\Program Files\\ServiceMax\\ServiceMax Field Service\\Laptop Mobile.exe"/>
+      </properties>
+    </browserApplication>
+  </browserApplications>
+  <browserProviders>
+    <browserProvider name="Desktop" type="SeleniumLocal">
+      <devices>
+        <browserProviderDevice name="Full Screen">
+          <properties>
+            <browserPlatformProperty name="summary" value="Full screen with Test Builder adjustment"/>
+            <browserPlatformProperty name="browserHeightType" value="Full"/>
+            <browserPlatformProperty name="browserWidthType" value="Full"/>
+            <browserPlatformProperty name="adjustBrowserWidthForChromeIde" value="true"/>
+          </properties>
+        </browserProviderDevice>
+        <browserProviderDevice name="1024x768">
+          <properties>
+            <browserPlatformProperty name="summary" value="Fixed 1024x768"/>
+            <browserPlatformProperty name="browserHeightType" value="Pixels"/>
+            <browserPlatformProperty name="browserWidthType" value="Pixels"/>
+            <browserPlatformProperty name="browserHeight" value="768"/>
+            <browserPlatformProperty name="browserWidth" value="1024"/>
+          </properties>
+        </browserProviderDevice>
+        <browserProviderDevice name="1280x800">
+          <properties>
+            <browserPlatformProperty name="summary" value="Fixed 1280x800"/>
+            <browserPlatformProperty name="browserHeightType" value="Pixels"/>
+            <browserPlatformProperty name="browserWidthType" value="Pixels"/>
+            <browserPlatformProperty name="browserHeight" value="800"/>
+            <browserPlatformProperty name="browserWidth" value="1280"/>
+          </properties>
+        </browserProviderDevice>
+        <browserProviderDevice name="1366x768">
+          <properties>
+            <browserPlatformProperty name="summary" value="Fixed 1366x768"/>
+            <browserPlatformProperty name="browserHeightType" value="Pixels"/>
+            <browserPlatformProperty name="browserWidthType" value="Pixels"/>
+            <browserPlatformProperty name="browserHeight" value="768"/>
+            <browserPlatformProperty name="browserWidth" value="1366"/>
+          </properties>
+        </browserProviderDevice>
+        <browserProviderDevice name="1920x1080">
+          <properties>
+            <browserPlatformProperty name="summary" value="Fixed 1920x1080"/>
+            <browserPlatformProperty name="browserHeightType" value="Pixels"/>
+            <browserPlatformProperty name="browserWidthType" value="Pixels"/>
+            <browserPlatformProperty name="browserHeight" value="1080"/>
+            <browserPlatformProperty name="browserWidth" value="1920"/>
+          </properties>
+        </browserProviderDevice>
+      </devices>
+    </browserProvider>
+  </browserProviders>
+</testProject>

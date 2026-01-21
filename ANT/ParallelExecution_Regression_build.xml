@@ -1,0 +1,167 @@
+<project default="runtests">
+	<property environment="env"/>
+	<property name="provar.home" value="C:/Program Files/Provar/"/>
+	<property name="testproject.home" value=".."/>
+	<property name="testproject.results" value="../ANT/Results"/>
+	<property name="secrets.password" value="${env.ProvarSecretsPassword}"/>
+	<property name="testenvironment.secretspassword" value="${env.ProvarSecretsPassword_EnvName}"/>
+	
+	
+	<taskdef name="Provar-Compile" classname="com.provar.testrunner.ant.CompileTask" classpath="${provar.home}/ant/ant-provar.jar"/>
+	<taskdef name="Run-Test-Case" classname="com.provar.testrunner.ant.RunnerTask" classpath="${provar.home}/ant/ant-provar.jar;${provar.home}/ant/ant-provar-bundled.jar;${provar.home}/ant/ant-provar-sf.jar"/>
+	<taskdef name="Test-Cycle-Report" classname="com.provar.testrunner.ant.TestCycleReportTask" classpath="${provar.home}/ant/ant-provar.jar;${provar.home}/ant/ant-provar-bundled.jar;${provar.home}/ant/ant-provar-sf.jar"/>
+	
+	<target name="runtests">
+		<parallel>
+		<Provar-Compile provarHome="${provar.home}" projectPath="${testproject.home}"/>
+	
+		<!-- THREAD 0001 -->	
+		<!-- ___________________________________________________________________________________________________________________________________________________________________________________________________________ -->
+		<Run-Test-Case provarHome="${provar.home}" 
+				projectPath="${testproject.home}" 
+				resultsPath="${testproject.results}" 
+				resultsPathDisposition="Increment" 
+				testEnvironment="" 
+				webBrowser="Chrome" 
+				webBrowserConfiguration="Full Screen"
+				webBrowserProviderName="Desktop"
+				webBrowserDeviceName="Full Screen" 
+				excludeCallableTestCases="true" 
+				salesforceMetadataCache="Reuse" 
+				projectCachePath="../../.provarCaches"
+				testOutputlevel="BASIC" 
+				pluginOutputlevel="WARNING"
+				stopTestRunOnError="false"
+				secretsPassword="${secrets.password}"
+				testEnvironmentSecretsPassword="${testenvironment.secretspassword}"
+				sendEmail="NO"
+				invokeTestRunMonitor="true"
+				>
+		
+		<fileset dir="../tests/testCases/Regression_Assignment_And_Ordering"><include name="AssignmentOrdering_Trial_Spin_Offs_0001.testcase"/></fileset>
+		<fileset dir="../tests/testCases/Regression_Assignment_And_Ordering"><include name="AssignmentOrdering_Trial_Spin_Offs_0002.testcase"/></fileset>
+		<fileset dir="../tests/testCases/Regression_Assignment_And_Ordering"><include name="AssignmentOrdering_TC0001.testcase"/></fileset>
+		<fileset dir="../tests/testCases/Regression_Assignment_And_Ordering"><include name="AssignmentOrdering_TC0002.testcase"/></fileset>
+		<fileset dir="../tests/testCases/Regression_Assignment_And_Ordering"><include name="AssignmentOrdering_P2_TC_UA_0022.testcase"/></fileset>
+		<fileset dir="../tests/testCases/Regression_Assignment_And_Ordering"><include name="AssignmentOrdering_P2_TC_UA_0023.testcase"/></fileset>
+		<fileset dir="../tests/testCases/Regression_Assignment_And_Ordering"><include name="AssignmentOrdering_P2_TC_UA_0024.testcase"/></fileset>
+		<fileset dir="../tests/testCases/Regression_Assignment_And_Ordering"><include name="AssignmentOrdering_P2_TC_UA_0025.testcase"/></fileset>		
+			
+		<emailProperties sendEmail="false" primaryRecipients="" ccRecipients="" bccRecipients="" emailSubject="Provar test run report" attachExecutionReport="false" attachZip="false"/>
+		</Run-Test-Case>
+		
+		<!-- THREAD 0002 -->	
+		<!-- ___________________________________________________________________________________________________________________________________________________________________________________________________________ -->	
+		<Run-Test-Case provarHome="${provar.home}" 
+						projectPath="${testproject.home}" 
+						resultsPath="${testproject.results}" 
+						resultsPathDisposition="Increment" 
+						testEnvironment="" 
+						webBrowser="Chrome" 
+						webBrowserConfiguration="Full Screen"
+						webBrowserProviderName="Desktop"
+						webBrowserDeviceName="Full Screen" 
+						excludeCallableTestCases="true" 
+						salesforceMetadataCache="Reuse" 
+						projectCachePath="../../.provarCaches"
+						testOutputlevel="BASIC" 
+						pluginOutputlevel="WARNING"
+						stopTestRunOnError="false"
+						secretsPassword="${secrets.password}"
+						testEnvironmentSecretsPassword="${testenvironment.secretspassword}"
+						sendEmail="NO"
+						invokeTestRunMonitor="true"
+						>
+				
+		
+		<fileset dir="../tests/testCases/Regression_CPQ"><include name="CPQ_PHASE_2_TC191.testcase"/></fileset>
+		<fileset dir="../tests/testCases/Regression_CPQ"><include name="CPQ_PHASE_2_TC192.testcase"/></fileset>
+		<fileset dir="../tests/testCases/Regression_CPQ"><include name="CPQ_PHASE_2_TC193.testcase"/></fileset>
+		<fileset dir="../tests/testCases/Regression_CPQ"><include name="CPQ_PHASE_2_TC194.testcase"/></fileset>
+		<fileset dir="../tests/testCases/Regression_CPQ"><include name="CPQ_PHASE_2_TC181.testcase"/></fileset>
+		<fileset dir="../tests/testCases/Regression_CPQ"><include name="CPQ_PHASE_2_TC182.testcase"/></fileset>
+		<fileset dir="../tests/testCases/Regression_CPQ"><include name="CPQ_PHASE_2_TC183.testcase"/></fileset>
+		<fileset dir="../tests/testCases/Regression_CPQ"><include name="CPQ_PHASE_2_TC184.testcase"/></fileset>
+			
+			
+		<emailProperties sendEmail="false" primaryRecipients="" ccRecipients="" bccRecipients="" emailSubject="Provar test run report" attachExecutionReport="false" attachZip="false"/>
+		</Run-Test-Case>
+		
+		<!-- THREAD 0003 -->	
+		<!-- ___________________________________________________________________________________________________________________________________________________________________________________________________________ -->	
+		<Run-Test-Case provarHome="${provar.home}" 
+						projectPath="${testproject.home}" 
+						resultsPath="${testproject.results}" 
+						resultsPathDisposition="Increment" 
+						testEnvironment="" 
+						webBrowser="Chrome" 
+						webBrowserConfiguration="Full Screen"
+						webBrowserProviderName="Desktop"
+						webBrowserDeviceName="Full Screen" 
+						excludeCallableTestCases="true" 
+						salesforceMetadataCache="Reuse" 
+						projectCachePath="../../.provarCaches"
+						testOutputlevel="BASIC" 
+						pluginOutputlevel="WARNING"
+						stopTestRunOnError="false"
+						secretsPassword="${secrets.password}"
+						testEnvironmentSecretsPassword="${testenvironment.secretspassword}"
+						sendEmail="NO"
+						invokeTestRunMonitor="true"
+						>
+				
+			<fileset dir="../tests/testCases/Regression_E2E"><include name="E2E_Amendment_AddOn.testcase"/></fileset>
+			<fileset dir="../tests/testCases/Regression_E2E"><include name="E2E_Amendment_Cancel.testcase"/></fileset>
+			<fileset dir="../tests/testCases/Regression_E2E"><include name="E2E_Amendment_CPD_Finalized.testcase"/></fileset>
+			<fileset dir="../tests/testCases/Regression_E2E"><include name="E2E_Amendment_OpenLicenses.testcase"/></fileset>
+			<fileset dir="../tests/testCases/Regression_E2E"><include name="E2E_Amendment_OrderCreation.testcase"/></fileset>
+			<fileset dir="../tests/testCases/Regression_E2E"><include name="E2E_Amendment_Renewal.testcase"/></fileset>
+			<fileset dir="../tests/testCases/Regression_E2E"><include name="E2E_Amendment_StagedCancel_Finalized.testcase"/></fileset>
+			<fileset dir="../tests/testCases/Regression_E2E"><include name="E2E_ConversionQuote_TC_E2E_002.testcase"/></fileset>
+			
+			
+		<emailProperties sendEmail="false" primaryRecipients="" ccRecipients="" bccRecipients="" emailSubject="Provar test run report" attachExecutionReport="false" attachZip="false"/>
+		</Run-Test-Case>
+		
+		<!-- THREAD 0004 -->	
+		<!-- ___________________________________________________________________________________________________________________________________________________________________________________________________________ -->	
+		<Run-Test-Case provarHome="${provar.home}" 
+						projectPath="${testproject.home}" 
+						resultsPath="${testproject.results}" 
+						resultsPathDisposition="Increment" 
+						testEnvironment="" 
+						webBrowser="Chrome" 
+						webBrowserConfiguration="Full Screen"
+						webBrowserProviderName="Desktop"
+						webBrowserDeviceName="Full Screen" 
+						excludeCallableTestCases="true" 
+						salesforceMetadataCache="Reuse" 
+						projectCachePath="../../.provarCaches"
+						testOutputlevel="BASIC" 
+						pluginOutputlevel="WARNING"
+						stopTestRunOnError="false"
+						secretsPassword="${secrets.password}"
+						testEnvironmentSecretsPassword="${testenvironment.secretspassword}"
+						sendEmail="NO"
+						invokeTestRunMonitor="true"
+						>
+				
+		<fileset dir="../tests/testCases/Regression_SF_Core"><include name="SFCore_PHASE_2_TC005.testcase"/></fileset>
+		<fileset dir="../tests/testCases/Regression_SF_Core"><include name="SFCore_PHASE_2_TC006.testcase"/></fileset>
+		<fileset dir="../tests/testCases/Regression_SF_Core"><include name="SFCore_PHASE_2_TC007.testcase"/></fileset>
+		<fileset dir="../tests/testCases/Regression_SF_Core"><include name="SFCore_PHASE_2_TC008.testcase"/></fileset>
+		<fileset dir="../tests/testCases/Regression_SF_Core"><include name="SFCore_PHASE_2_TC009.testcase"/></fileset>
+		<fileset dir="../tests/testCases/Regression_SF_Core"><include name="ConversionQuote_TC_E2E_001.testcase"/></fileset>
+		<fileset dir="../tests/testCases/Regression_SF_Core"><include name="ConversionQuote_TC_E2E_002.testcase"/></fileset>
+		<fileset dir="../tests/testCases/Regression_SF_Core"><include name="ConversionQuote_TC_0002.testcase"/></fileset>
+		<fileset dir="../tests/testCases/Regression_SF_Core"><include name="ConversionQuote_TC_0014.testcase"/></fileset>
+		<fileset dir="../tests/testCases/Regression_SF_Core"><include name="ConversionQuote_TC_0015.testcase"/></fileset>
+		<fileset dir="../tests/testCases/Regression_SF_Core"><include name="ConversionQuote_TC_0018.testcase"/></fileset>
+		<fileset dir="../tests/testCases/Regression_SF_Core"><include name="ConversionQuote_TC_0021.testcase"/></fileset>
+			
+		<emailProperties sendEmail="false" primaryRecipients="" ccRecipients="" bccRecipients="" emailSubject="Provar test run report" attachExecutionReport="false" attachZip="false"/>
+		</Run-Test-Case>
+		<!-- ___________________________________________________________________________________________________________________________________________________________________________________________________________ -->		
+	</parallel>
+	</target>
+</project>
